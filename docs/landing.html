@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
+  <title>QQ 音乐 API</title>
+  <style>
+    :root {
+      --fg: #333;
+      --muted: #666;
+      --border: #ddd;
+      --bg: #f5f5f5;
+      --panel: #ffffff;
+      --accent: #31c27c;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--fg); background: var(--bg); line-height: 1.6; }
+    .container { max-width: 960px; margin: 40px auto; padding: 0 20px; }
+    @media (max-width: 480px) {
+      .container { margin: 20px auto; padding: 0 16px; }
+      header.site-header h1 { font-size: 22px; }
+      .block { padding: 16px; }
+    }
+    header.site-header { margin-bottom: 24px; }
+    header.site-header h1 { font-size: 28px; font-weight: 600; margin: 0; }
+    .badge { display: inline-block; margin-left: 8px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 12px; font-size: 12px; color: var(--muted); }
+    .sub { margin-top: 8px; color: var(--muted); font-size: 14px; }
+    .block { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+    .block h2 { margin: 0 0 12px; font-size: 18px; font-weight: 600; }
+    .kvs { display: grid; grid-template-columns: 100px 1fr; gap: 8px 12px; align-items: start; }
+    .kvs div:first-child { color: var(--muted); flex-shrink: 0; }
+    .kvs div:last-child { word-break: break-all; overflow-wrap: anywhere; min-width: 0; overflow: hidden; }
+    @media (max-width: 480px) {
+      .kvs { grid-template-columns: 1fr; gap: 4px 12px; }
+      .kvs div:first-child { font-weight: 500; }
+    }
+    ul.links { list-style: none; padding: 0; margin: 0; }
+    ul.links li { margin: 8px 0; }
+    ul.links a { color: var(--fg); text-decoration: none; border-bottom: 1px dotted var(--border); transition: all 0.2s ease; }
+    ul.links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    pre { margin: 0; background: #f9f9f9; border: 1px solid var(--border); border-radius: 6px; padding: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+    code { font-family: 'Courier New', monospace; font-size: 13px; }
+    @media (max-width: 480px) {
+      code { font-size: 12px; }
+    }
+    footer.site-footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
+    footer.site-footer a { color: var(--fg); text-decoration: none; transition: color 0.2s ease; }
+    footer.site-footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="site-header">
+      <h1>QQ 音乐 API <span class="badge">v3.3.9</span></h1>
+      <p class="sub">🔍 非官方 QQ 音乐 API，提供搜索、歌词、播放链接、榜单、歌单与登录态等接口 || 基于 @yakult-green-tea/qq-music-api || 仅供学习使用</p>
+    </header>
+    <br>
+    <section class="block">
+      <h2>状态</h2>
+      <div class="kvs">
+        <div>Base URL</div><div id="base-url">—</div>
+        <div>当前页</div><div id="current-url">—</div>
+      </div>
+    </section>
+    <br>
+    <section class="block">
+      <h2>文档</h2>
+      <p><a href="/explorer" target="_blank">查看在线文档（API Explorer）</a></p>
+    </section>
+    <br>
+    <section class="block">
+      <h2>常用接口</h2>
+      <ul class="links">
+        <li><a href="/search?keyword=海阔天空&type=song">搜索音乐: <code>GET /search</code></a></li>
+        <li><a href="/search/hot">获取热搜: <code>GET /search/hot</code></a></li>
+        <li><a href="/search/suggest?keyword=海">搜索联想: <code>GET /search/suggest</code></a></li>
+        <li><a href="/getSongInfo/001yS0N33yPm1B">获取歌曲详情: <code>GET /getSongInfo</code></a></li>
+        <li><a href="/getLyric?songmid=001yS0N33yPm1B&isFormat=true">获取歌词: <code>GET /getLyric</code></a></li>
+        <li><a href="/getMusicPlay/001yS0N33yPm1B?quality=128">获取播放链接: <code>GET /getMusicPlay</code></a></li>
+        <li><a href="/recommend/toplists">获取榜单: <code>GET /recommend/toplists</code></a></li>
+        <li><a href="/getSongListDetail/7510340418">获取歌单详情: <code>GET /getSongListDetail</code></a></li>
+      </ul>
+    </section>
+    <br>
+    <section class="block">
+      <h2>调试部分</h2>
+      <pre><code>curl -s {origin}/search/hot
+curl -s "{origin}/search?keyword=海阔天空&type=song&limit=5"
+curl -s "{origin}/getLyric?songmid=001yS0N33yPm1B&isFormat=true"
+curl -s "{origin}/getMusicPlay/001yS0N33yPm1B?quality=128"
+curl -s {origin}/recommend/toplists</code></pre>
+      <div style="margin-top:10px; line-height:2;">
+        <a href="/explorer">交互式调试</a> ·
+        <a href="https://github.com/pearl0107/qq-music-api/blob/main/docs/API.md" target="_blank">接口文档</a>
+      </div>
+    </section>
+    <br>
+    <footer class="site-footer">
+      <a href="https://github.com/pearl0107/qq-music-api" target="_blank">GitHub</a>
+    </footer>
+  </main>
+  <br>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var origin = window.location.origin;
+      document.getElementById('base-url').textContent = origin;
+      document.getElementById('current-url').textContent = window.location.href;
+
+      var pre = document.querySelector('pre code');
+      if (pre) pre.textContent = pre.textContent.replace(/\{origin\}/g, origin);
+    });
+  </script>
+</body>
+</html>
