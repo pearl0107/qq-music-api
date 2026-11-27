@@ -17,12 +17,21 @@ npm start
 http://localhost:3200/explorer
 ```
 
-## 登录
+## 接口文档
 
-需要个人音乐库、登录态播放等功能时，通过扫码登录：
+完整的接口说明（搜索、歌词、播放链接、榜单、歌单、扫码登录等）见 [docs/API.md](docs/API.md)。
+
+登录态功能（个人音乐库、登录态播放等）通过扫码登录完成，流程为：
 
 ```sh
-curl -X POST http://localhost:3200/login/qr -H 'Content-Type: application/json' -d '{"channel":"qq"}'
+# 1. 创建登录会话，拿到 unikey
+curl -s "http://localhost:3200/login/qr/key?channel=qq"
+
+# 2. 用 unikey 生成二维码
+curl -s "http://localhost:3200/login/qr/create?key={unikey}"
+
+# 3. 轮询扫码结果，code=803 表示已确认
+curl -s "http://localhost:3200/login/qr/check?key={unikey}"
 ```
 
 可用通道以 `/login/channels` 返回的 `data.channels` 为准。更多部署配置、接口参数和响应示例见[上游文档](https://github.com/yakult-green-tea/qq-music-api)。
