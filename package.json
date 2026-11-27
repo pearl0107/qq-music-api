@@ -5,7 +5,9 @@
   "type": "module",
   "description": "QQ 音乐 API 独立部署（基于 @yakult-green-tea/qq-music-api）",
   "scripts": {
-    "start": "node node_modules/@yakult-green-tea/qq-music-api/dist/src/app.js"
+    "start": "node node_modules/@yakult-green-tea/qq-music-api/dist/src/app.js",
+    "dev:worker": "wrangler dev",
+    "deploy:cf": "wrangler deploy"
   },
   "keywords": [
     "qq-music",
@@ -18,5 +20,8 @@
   },
   "dependencies": {
     "@yakult-green-tea/qq-music-api": "^3.3.9"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
   }
 }
