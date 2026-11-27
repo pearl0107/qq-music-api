@@ -1,0 +1,21 @@
+{
+  "name": "qq-music-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QQ 音乐 API 独立部署（基于 @yakult-green-tea/qq-music-api）",
+  "scripts": {
+    "start": "node node_modules/@yakult-green-tea/qq-music-api/dist/src/app.js"
+  },
+  "keywords": [
+    "qq-music",
+    "api",
+    "qq音乐"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@yakult-green-tea/qq-music-api": "^3.3.9"
+  }
+}
