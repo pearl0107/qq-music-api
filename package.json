@@ -2,6 +2,7 @@
   "name": "qq-music-api",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "QQ 音乐 API 独立部署（基于 @yakult-green-tea/qq-music-api）",
   "scripts": {
     "start": "node node_modules/@yakult-green-tea/qq-music-api/dist/src/app.js"

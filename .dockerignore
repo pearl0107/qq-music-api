@@ -1,0 +1,11 @@
+node_modules/
+.git/
+.gitignore
+config/
+.env
+npm-debug.log*
+server.out.log
+server.err.log
+work/
+outputs/
+docs/

@@ -17,6 +17,36 @@ npm start
 http://localhost:3200/explorer
 ```
 
+## 公开部署（Vercel）
+
+本仓库已包含 Vercel 的 Serverless 入口（`api/index.js` 与 `vercel.json`），可以一键部署到公网：
+
+1. 登录 [vercel.com](https://vercel.com)，选择 **Add New → Project**，导入本仓库（用 GitHub 账号授权即可）。
+2. Vercel 会自动识别，不需要额外构建配置。
+3. 在项目 **Settings → Environment Variables** 中添加：
+
+   ```env
+   QQ_SESSION_SECRET=<至少 32 字节的随机密钥>
+   ```
+
+   生成随机密钥：
+
+   ```sh
+   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+   ```
+
+4. 保存后到 **Deployments** 页重新部署一次，让环境变量生效。
+
+部署完成后，你的域名就是新的 Base URL，例如：
+
+```sh
+curl -s "https://你的项目名.vercel.app/search?keyword=海阔天空"
+curl -s "https://你的项目名.vercel.app/search/hot"
+curl -s "https://你的项目名.vercel.app/login/channels"
+```
+
+注意：搜索、歌词、榜单等公开接口匿名可用；播放链接和登录态功能需要先扫码登录。Vercel 属于 Serverless 环境，仅支持微信扫码登录（QQ 扫码依赖长连接，Vercel 不支持），且未设置 `QQ_SESSION_SECRET` 时登录相关接口会返回 `501`。
+
 ## 接口文档
 
 完整的接口说明（搜索、歌词、播放链接、榜单、歌单、扫码登录等）见 [docs/API.md](docs/API.md)。

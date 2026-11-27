@@ -3,3 +3,7 @@ config/
 .env
 npm-debug.log*
 .DS_Store
+server.out.log
+server.err.log
+*.log
+.vercel/
